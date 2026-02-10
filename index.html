@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Physiology Part 2: Comprehensive Quiz</title>
+    <style>
+        :root {
+            --primary: #2d3748;
+            --secondary: #4a5568;
+            --accent: #718096;
+            --light: #f7fafc;
+            --dark: #1a202c;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --sympathetic-color: #e53e3e;
+            --parasympathetic-color: #4299e1;
+            --cranial-color: #9f7aea;
+            --sacral-color: #48bb78;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(rgba(45, 55, 72, 0.9), rgba(74, 85, 104, 0.9)), 
+                        url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nervous-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .difficulty-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--sympathetic-color), var(--parasympathetic-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-item {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .info-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .info-label {
+            font-size: 0.9rem;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .quiz-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .questions-section {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.97);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-section.visible {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 5px;
+        }
+        
+        .question-number::before {
+            content: "Q";
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .question-text {
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            background: linear-gradient(to right, var(--light), #f7fafc);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sympathetic-note {
+            background: linear-gradient(to right, #fff5f5, #fed7d7);
+            border-left: 5px solid var(--sympathetic-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .parasympathetic-note {
+            background: linear-gradient(to right, #ebf8ff, #bee3f8);
+            border-left: 5px solid var(--parasympathetic-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cranial-note {
+            background: linear-gradient(to right, #faf5ff, #e9d8fd);
+            border-left: 5px solid var(--cranial-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sacral-note {
+            background: linear-gradient(to right, #f0fff4, #c6f6d5);
+            border-left: 5px solid var(--sacral-color);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .peripheral-note {
+            background: linear-gradient(to right, #fffaf0, #feebc8);
+            border-left: 5px solid var(--warning);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-style: italic;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 18px 25px;
+            border: 2px solid #cbd5e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.08rem;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: attr(data-letter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark);
+            border-right: 2px solid #cbd5e0;
+        }
+        
+        .option-content {
+            margin-left: 45px;
+        }
+        
+        .option:hover {
+            background-color: #f7fafc;
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option.selected {
+            background-color: #e6fffa;
+            border-color: var(--secondary);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+        }
+        
+        .option.correct {
+            background-color: #f0fff4;
+            border-color: var(--success);
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.15);
+        }
+        
+        .option.incorrect {
+            background-color: #fff5f5;
+            border-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(229, 62, 62, 0.15);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+        
+        button {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.15rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--sympathetic-color), var(--primary));
+            color: white;
+            flex: 2;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #ffffff, #f7fafc);
+            color: var(--dark);
+            flex: 1;
+            border: 2px solid #cbd5e0;
+        }
+        
+        .reset-btn:hover {
+            background: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results-section {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            display: none;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        
+        .score-display {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--sympathetic-color));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .score-value {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            gap: 25px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            flex: 1;
+            transition: transform 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .passed .stat-value {
+            color: var(--success);
+        }
+        
+        .failed .stat-value {
+            color: var(--danger);
+        }
+        
+        .attempted .stat-value {
+            color: var(--secondary);
+        }
+        
+        .answer-bank {
+            margin-top: 50px;
+        }
+        
+        .answer-item {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .answer-correct {
+            color: var(--success);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #f0fff4;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .answer-incorrect {
+            color: var(--danger);
+            font-weight: bold;
+            display: inline-block;
+            padding: 5px 10px;
+            background: #fff5f5;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sympathetic-color), var(--primary));
+            transition: width 0.5s;
+        }
+        
+        @media (max-width: 1200px) {
+            .quiz-container {
+                flex-direction: column;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 15px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nervous-icon">🩸</div>
+            <h1>Blood Physiology Part 2: Comprehensive Quiz</h1>
+            <p class="subtitle">80 Questions Covering ESR, Anemia, RBC Fragility, and Coagulation</p>
+            <div class="difficulty-badge">ADVANCED HEMATOLOGY & COAGULATION</div>
+        </header>
+        
+        <div class="quiz-info">
+            <div class="info-item">
+                <div class="info-value">80</div>
+                <div class="info-label">Questions</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">ESR &</div>
+                <div class="info-label">Anemia</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">RBC</div>
+                <div class="info-label">Fragility</div>
+            </div>
+            <div class="info-item">
+                <div class="info-value">Blood</div>
+                <div class="info-label">Coagulation</div>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress-bar" style="width: 0%"></div>
+        </div>
+        
+        <div class="quiz-container">
+            <div class="questions-section" id="questions-section">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+            
+            <div class="answer-section" id="answer-section">
+                <h2>Comprehensive Answer Bank</h2>
+                <p>Detailed explanations based on Guyton & Hall Textbook of Medical Physiology</p>
+                <div id="answer-bank">
+                    <!-- Answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="reset-btn" id="reset-btn">Reset Quiz</button>
+            <button class="submit-btn" id="submit-btn">Submit Answers</button>
+        </div>
+        
+        <div class="results-section" id="results-section">
+            <div class="score-display">
+                <h2>Your Blood Physiology Knowledge Score</h2>
+                <div class="score-value" id="score-value">0/80</div>
+                <p>Comprehensive Coverage of ESR, Anemia, RBC Fragility, and Coagulation</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box attempted">
+                    <div class="stat-value" id="attempted-value">0</div>
+                    <div class="stat-label">Questions Attempted</div>
+                </div>
+                <div class="stat-box passed">
+                    <div class="stat-value" id="passed-value">0</div>
+                    <div class="stat-label">Questions Passed</div>
+                </div>
+                <div class="stat-box failed">
+                    <div class="stat-value" id="failed-value">0</div>
+                    <div class="stat-label">Questions Failed</div>
+                </div>
+            </div>
+            
+            <div class="answer-bank">
+                <h3>Detailed Explanations</h3>
+                <div id="detailed-answers">
+                    <!-- Detailed answers will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 80 Comprehensive questions on Blood Physiology Part 2
+        const quizData = [
+            // Questions 1-20: Erythrocyte Sedimentation Rate (ESR)
+            {
+                question: "The erythrocyte sedimentation rate (ESR) measures:",
+                options: [
+                    "Rate of RBC production",
+                    "Rate at which RBCs settle in plasma",
+                    "Oxygen-carrying capacity of blood",
+                    "RBC fragility"
+                ],
+                correct: 1,
+                explanation: "ESR measures the rate at which RBCs settle in a vertical column of blood in one hour. Increased ESR indicates inflammation, infection, or tissue damage."
+            },
+            {
+                question: "The normal ESR range (Westergren method) for adult males is:",
+                options: [
+                    "0-10 mm/hr",
+                    "0-15 mm/hr",
+                    "0-20 mm/hr",
+                    "0-30 mm/hr"
+                ],
+                correct: 1,
+                explanation: "Normal ESR: males 0-15 mm/hr, females 0-20 mm/hr (higher due to lower hematocrit). ESR increases with age (>50 years: males 0-20, females 0-30)."
+            },
+            {
+                question: "The principal factor affecting ESR is:",
+                options: [
+                    "RBC size",
+                    "RBC shape",
+                    "Plasma protein composition",
+                    "Blood pH"
+                ],
+                correct: 2,
+                explanation: "ESR depends primarily on plasma fibrinogen and immunoglobulins which promote rouleaux formation. RBC characteristics are secondary factors."
+            },
+            {
+                question: "Which plasma protein increases ESR the most?",
+                options: [
+                    "Albumin",
+                    "Fibrinogen",
+                    "Transferrin",
+                    "α1-antitrypsin"
+                ],
+                correct: 1,
+                explanation: "Fibrinogen (acute phase reactant) is most potent at increasing ESR by promoting rouleaux formation. Immunoglobulins also increase ESR."
+            },
+            {
+                question: "Rouleaux formation refers to:",
+                options: [
+                    "RBC stacking like coins",
+                    "RBC fragmentation",
+                    "RBC clumping (agglutination)",
+                    "RBC cremation"
+                ],
+                correct: 0,
+                explanation: "Rouleaux: RBCs stack like coins due to increased plasma proteins (fibrinogen, immunoglobulins). This increases ESR. Agglutination is antibody-mediated clumping."
+            },
+            {
+                question: "ESR is increased in all EXCEPT:",
+                options: [
+                    "Multiple myeloma",
+                    "Rheumatoid arthritis",
+                    "Polycythemia vera",
+                    "Tuberculosis"
+                ],
+                correct: 2,
+                correct: 2,
+                explanation: "Polycythemia vera (↑ RBC mass) decreases ESR. Conditions increasing ESR: infections, inflammation, malignancy, anemia, pregnancy, aging, hyperfibrinogenemia."
+            },
+            {
+                question: "Zeta potential refers to:",
+                options: [
+                    "Electrical charge on RBC surface",
+                    "Osmotic fragility of RBCs",
+                    "Hemoglobin oxygen affinity",
+                    "Coagulation cascade activation"
+                ],
+                correct: 0,
+                explanation: "Zeta potential: negative charge on RBC surface (from sialic acid) keeps RBCs apart. Increased plasma proteins neutralize this charge → rouleaux → ↑ ESR."
+            },
+            {
+                question: "The Wintrobe method for ESR uses:",
+                options: [
+                    "100 mm column, corrected for anemia",
+                    "200 mm column, not corrected",
+                    "100 mm column, not corrected",
+                    "200 mm column, corrected for anemia"
+                ],
+                correct: 0,
+                explanation: "Wintrobe method: 100 mm column, hematocrit correction applied. Westergren method: 200 mm column, no correction, more sensitive and commonly used."
+            },
+            {
+                question: "ESR is decreased in:",
+                options: [
+                    "Sickle cell anemia",
+                    "Microcytic anemia",
+                    "Macrocytic anemia",
+                    "All anemias"
+                ],
+                correct: 0,
+                explanation: "Sickle cell anemia: abnormal RBC shape prevents rouleaux → decreased ESR. Other anemias generally increase ESR (except when RBC shape abnormal)."
+            },
+            {
+                question: "The ESR is influenced by hematocrit because:",
+                options: [
+                    "Higher hematocrit increases packing",
+                    "Lower hematocrit decreases rouleaux",
+                    "Lower hematocrit allows faster settling",
+                    "Hematocrit affects plasma viscosity"
+                ],
+                correct: 2,
+                explanation: "Lower hematocrit (anemia) → fewer RBCs → less interference during settling → faster ESR. ESR correlates inversely with hematocrit."
+            },
+            {
+                question: "Which condition shows extremely high ESR (>100 mm/hr)?",
+                options: [
+                    "Multiple myeloma",
+                    "Iron deficiency anemia",
+                    "Chronic infection",
+                    "All of the above"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "ESR >100 mm/hr: multiple myeloma (↑ immunoglobulins), temporal arteritis, polymyalgia rheumatica, advanced malignancies, severe infections."
+            },
+            {
+                question: "ESR in pregnancy is increased due to:",
+                options: [
+                    "Increased fibrinogen",
+                    "Physiological anemia",
+                    "Both A and B",
+                    "Decreased albumin"
+                ],
+                correct: 2,
+                explanation: "Pregnancy: ↑ fibrinogen (2-3× normal) and physiological anemia → markedly increased ESR (up to 40-50 mm/hr). Returns to normal 3-8 weeks postpartum."
+            },
+            {
+                question: "Compared to ESR, C-reactive protein (CRP):",
+                options: [
+                    "Is less sensitive",
+                    "Responds more slowly to inflammation",
+                    "Is less affected by anemia/polycythemia",
+                    "Is less specific"
+                ],
+                correct: 2,
+                correct: 2,
+                explanation: "CRP advantages over ESR: faster rise/fall (hours vs days), unaffected by hematocrit/RBC abnormalities. Both are non-specific indicators of inflammation."
+            },
+            {
+                question: "ESR is normal in:",
+                options: [
+                    "Early inflammation",
+                    "Chronic inflammation",
+                    "Acute infections",
+                    "All of the above"
+                ],
+                correct: 0,
+                explanation: "ESR rises slowly (24-48 hours), so may be normal in early inflammation. CRP rises within 4-6 hours. ESR remains elevated longer after inflammation subsides."
+            },
+            {
+                question: "The kinetic theory of ESR sedimentation involves:",
+                options: [
+                    "Only gravitational force",
+                    "Gravitational force vs frictional resistance",
+                    "Electrostatic repulsion only",
+                    "Brownian motion"
+                ],
+                correct: 1,
+                explanation: "ESR kinetics: gravitational force on RBC aggregates vs frictional resistance of plasma. Increased plasma proteins reduce resistance by promoting aggregation."
+            },
+            {
+                question: "ESR in children is normally:",
+                options: [
+                    "Higher than adults",
+                    "Lower than adults",
+                    "Same as adults",
+                    "Variable without pattern"
+                ],
+                correct: 1,
+                explanation: "Children have lower normal ESR values than adults. Neonates: 0-2 mm/hr. Children: 3-13 mm/hr. Lower fibrinogen levels contribute to lower ESR."
+            },
+            {
+                question: "Plasma viscosity measurement is superior to ESR because it:",
+                options: [
+                    "Is independent of hematocrit",
+                    "Is more reproducible",
+                    "Better correlates with hyperviscosity symptoms",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Plasma viscosity: unaffected by hematocrit, more reproducible, better correlates with symptoms in hyperviscosity syndromes (e.g., Waldenström macroglobulinemia)."
+            },
+            {
+                question: "ESR is falsely low in:",
+                options: [
+                    "Microcytosis",
+                    "Macrocytosis",
+                    "Spherocytosis",
+                    "Reticulocytosis"
+                ],
+                correct: 2,
+                correct: 2,
+                explanation: "Abnormal RBC shapes (spherocytes, sickle cells) prevent rouleaux → falsely low ESR. Extreme leukocytosis also decreases ESR."
+            },
+            {
+                question: "The ESR value is expressed as:",
+                options: [
+                    "mm settled in 30 minutes",
+                    "mm settled in 60 minutes",
+                    "Percentage settled in 60 minutes",
+                    "Rate in mm/minute"
+                ],
+                correct: 1,
+                explanation: "ESR = millimeters of clear plasma at top of column after 1 hour. Some methods read at 30 minutes and double the value (not equivalent to 60-minute reading)."
+            },
+            {
+                question: "Which factor does NOT significantly affect ESR?",
+                options: [
+                    "Tube diameter",
+                    "Tube tilt",
+                    "Room temperature",
+                    "Blood group"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "ESR affected by: tube diameter (narrower ↑ ESR), tilt (↑ ESR), temperature (↑ with warmth), anticoagulant (correct concentration crucial). Blood group has minimal effect."
+            },
+
+            // Questions 21-40: Anemia Classification and Diagnosis
+            {
+                question: "Anemia is defined as hemoglobin below:",
+                options: [
+                    "10 g/dL in women, 11 g/dL in men",
+                    "12 g/dL in women, 13 g/dL in men",
+                    "13 g/dL in women, 14 g/dL in men",
+                    "14 g/dL in women, 15 g/dL in men"
+                ],
+                correct: 1,
+                explanation: "WHO criteria: anemia = Hb <12 g/dL (women), <13 g/dL (men). Different thresholds for pregnancy (<11 g/dL), children (age-dependent)."
+            },
+            {
+                question: "Microcytic hypochromic anemia is characteristic of:",
+                options: [
+                    "Iron deficiency",
+                    "Vitamin B12 deficiency",
+                    "Folate deficiency",
+                    "Hemolytic anemia"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "Microcytic hypochromic: iron deficiency, thalassemia, anemia of chronic disease (sometimes), sideroblastic anemia. Macrocytic: B12/folate deficiency. Normocytic: acute blood loss, hemolytic, bone marrow failure."
+            },
+            {
+                question: "Mean corpuscular volume (MCV) measures:",
+                options: [
+                    "Average RBC size",
+                    "Average hemoglobin content",
+                    "RBC distribution width",
+                    "Reticulocyte count"
+                ],
+                correct: 0,
+                explanation: "MCV = average RBC volume (femtoliters). Normal 80-100 fL. <80 = microcytic, 80-100 = normocytic, >100 = macrocytic."
+            },
+            {
+                question: "Mean corpuscular hemoglobin (MCH) measures:",
+                options: [
+                    "Average RBC size",
+                    "Average hemoglobin content per RBC",
+                    "Hemoglobin concentration within RBCs",
+                    "RBC count"
+                ],
+                correct: 1,
+                explanation: "MCH = average hemoglobin content per RBC (picograms). Normal 27-31 pg. Decreased in hypochromic anemias."
+            },
+            {
+                question: "Mean corpuscular hemoglobin concentration (MCHC) measures:",
+                options: [
+                    "Average RBC size",
+                    "Average hemoglobin content per RBC",
+                    "Hemoglobin concentration within RBCs",
+                    "Plasma hemoglobin"
+                ],
+                correct: 2,
+                correct: 2,
+                explanation: "MCHC = hemoglobin concentration within RBCs (g/dL). Normal 32-36 g/dL. Decreased in hypochromic anemias; increased in spherocytosis (RBCs are smaller but packed with Hb)."
+            },
+            {
+                question: "Reticulocyte count indicates:",
+                options: [
+                    "Bone marrow erythropoietic activity",
+                    "RBC lifespan",
+                    "Iron stores",
+                    "Hemoglobin type"
+                ],
+                correct: 0,
+                explanation: "Reticulocytes = immature RBCs (contain RNA). Increased count indicates bone marrow response to anemia (appropriate if ↑, inappropriate if normal/low)."
+            },
+            {
+                question: "The reticulocyte production index (RPI) corrects for:",
+                options: [
+                    "Anemia severity",
+                    "Reticulocyte maturation time",
+                    "Both A and B",
+                    "Neither A nor B"
+                ],
+                correct: 2,
+                explanation: "RPI = (retic % × Hct/45) × (1/maturation factor). Corrects for anemia (Hct) and prolonged reticulocyte maturation in anemia. RPI >3 indicates adequate marrow response."
+            },
+            {
+                question: "Iron deficiency anemia progresses through stages:",
+                options: [
+                    "Storage iron depletion → decreased serum iron → anemia",
+                    "Anemia → decreased serum iron → storage depletion",
+                    "Decreased serum iron → storage depletion → anemia",
+                    "Simultaneous changes in all parameters"
+                ],
+                correct: 0,
+                explanation: "Iron deficiency stages: 1) Storage depletion (↓ ferritin, ↑ TIBC), 2) Decreased serum iron (↓ iron, ↑ transferrin saturation), 3) Anemia (microcytic hypochromic)."
+            },
+            {
+                question: "Which is NOT a feature of megaloblastic anemia?",
+                options: [
+                    "Macrocytic RBCs",
+                    "Hypersegmented neutrophils",
+                    "Low serum vitamin B12",
+                    "Increased serum iron"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Megaloblastic anemia (B12/folate deficiency): macrocytic RBCs, hypersegmented neutrophils (≥5 lobes), low B12/folate. Serum iron normal or increased (ineffective erythropoiesis)."
+            },
+            {
+                question: "Pernicious anemia is caused by:",
+                options: [
+                    "Dietary B12 deficiency",
+                    "Intrinsic factor deficiency",
+                    "Folate deficiency",
+                    "Iron deficiency"
+                ],
+                correct: 1,
+                explanation: "Pernicious anemia: autoimmune destruction of gastric parietal cells → intrinsic factor deficiency → B12 malabsorption. Associated with anti-intrinsic factor and anti-parietal cell antibodies."
+            },
+            {
+                question: "Schilling test diagnoses:",
+                options: [
+                    "Iron deficiency",
+                    "B12 malabsorption",
+                    "Folate deficiency",
+                    "Hemolytic anemia"
+                ],
+                correct: 1,
+                explanation: "Schilling test: measures B12 absorption with/without intrinsic factor. Part I: oral radioactive B12 → measure urine excretion. Part II: with intrinsic factor. Now rarely used."
+            },
+            {
+                question: "Aplastic anemia is characterized by:",
+                options: [
+                    "Pancytopenia and hypocellular bone marrow",
+                    "Pancytopenia and hypercellular marrow",
+                    "Isolated anemia with cellular marrow",
+                    "Thrombocytopenia only"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "Aplastic anemia: pancytopenia (↓ RBCs, WBCs, platelets) with hypocellular bone marrow (<25% cellularity). Causes: idiopathic, drugs, chemicals, radiation, viruses."
+            },
+            {
+                question: "Hemolytic anemia with spherocytes on peripheral smear suggests:",
+                options: [
+                    "Hereditary spherocytosis",
+                    "G6PD deficiency",
+                    "Sickle cell anemia",
+                    "Autoimmune hemolytic anemia"
+                ],
+                correct: 0,
+                explanation: "Hereditary spherocytosis: spherocytes (loss of membrane), ↑ MCHC, positive osmotic fragility test, splenomegaly. Autoimmune hemolytic anemia may also show spherocytes."
+            },
+            {
+                question: "Direct Coombs test detects:",
+                options: [
+                    "Antibodies on RBC surface",
+                    "Antibodies in serum",
+                    "Complement on RBC surface",
+                    "Both A and C"
+                ],
+                correct: 3,
+                explanation: "Direct antiglobulin test (Coombs): detects antibodies and/or complement bound to RBCs in vivo. Indirect Coombs: detects antibodies in serum."
+            },
+            {
+                question: "Which hemolytic anemia shows bite cells and Heinz bodies?",
+                options: [
+                    "Hereditary spherocytosis",
+                    "G6PD deficiency",
+                    "Sickle cell anemia",
+                    "Thalassemia"
+                ],
+                correct: 1,
+                correct: 1,
+                explanation: "G6PD deficiency (oxidant stress): bite cells (RBCs with removed Heinz bodies), Heinz bodies (denatured Hb), blister cells. Screening: fluorescent spot test."
+            },
+            {
+                question: "Sickle cell anemia hemoglobin electrophoresis shows:",
+                options: [
+                    "HbS >50%, HbF increased, HbA2 normal",
+                    "HbS only, no HbA",
+                    "HbS <50%, HbA present",
+                    "HbS, HbC, no HbA"
+                ],
+                correct: 0,
+                explanation: "Sickle cell anemia (homozygous SS): HbS 80-95%, HbF 2-20%, HbA2 normal 2-4%, HbA absent. Sickle cell trait (heterozygous AS): HbS ~40%, HbA ~60%."
+            },
+            {
+                question: "β-thalassemia major shows:",
+                options: [
+                    "HbA decreased, HbF increased, HbA2 increased",
+                    "HbA normal, HbF normal, HbA2 increased",
+                    "HbA increased, HbF normal, HbA2 normal",
+                    "HbS present, HbF increased"
+                ],
+                correct: 0,
+                explanation: "β-thalassemia major: severe microcytic hypochromic anemia, HbA decreased/absent, HbF increased (up to 90%), HbA2 increased (>3.5%). Requires regular transfusions."
+            },
+            {
+                question: "Anemia of chronic disease is characterized by:",
+                options: [
+                    "Low serum iron, low TIBC, normal/increased ferritin",
+                    "Low serum iron, high TIBC, low ferritin",
+                    "High serum iron, low TIBC, high ferritin",
+                    "Normal iron studies"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "Anemia of chronic disease: ↓ serum iron, ↓ TIBC, normal/↑ ferritin, normal/↑ marrow iron stores. Due to ↑ hepcidin (from inflammation) blocking iron release."
+            },
+            {
+                question: "Sideroblastic anemia shows:",
+                options: [
+                    "Ringed sideroblasts in bone marrow",
+                    "Increased serum iron and ferritin",
+                    "Ineffective erythropoiesis",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Sideroblastic anemia: ringed sideroblasts (iron-loaded mitochondria around nucleus), ↑ serum iron/ferritin, ↓ TIBC, ineffective erythropoiesis. Can be hereditary or acquired (alcohol, lead, drugs)."
+            },
+            {
+                question: "Which parameter indicates ineffective erythropoiesis?",
+                options: [
+                    "Increased LDH and indirect bilirubin",
+                    "Decreased haptoglobin",
+                    "Increased reticulocyte count",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Ineffective erythropoiesis (marrow destruction): ↑ LDH, ↑ indirect bilirubin, ↓ haptoglobin (mild hemolysis), but reticulocyte count inappropriately low/normal for degree of anemia."
+            },
+
+            // Questions 41-60: RBC Fragility and Membrane Disorders
+            {
+                question: "Osmotic fragility test measures:",
+                options: [
+                    "RBC resistance to hemolysis in hypotonic solutions",
+                    "RBC resistance to mechanical trauma",
+                    "RBC lifespan in circulation",
+                    "RBC deformability"
+                ],
+                correct: 0,
+                explanation: "Osmotic fragility: RBCs incubated in decreasing NaCl concentrations. Normal RBCs hemolyze at ~0.45-0.30% NaCl. Increased fragility (hemolysis at higher concentrations) in spherocytosis."
+            },
+            {
+                question: "Increased osmotic fragility is seen in:",
+                options: [
+                    "Hereditary spherocytosis",
+                    "Iron deficiency anemia",
+                    "Thalassemia",
+                    "Liver disease"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "Increased osmotic fragility: hereditary spherocytosis (spheres have less surface:volume → less capacity to swell). Decreased fragility: target cells (more surface:volume)."
+            },
+            {
+                question: "The normal RBC membrane is composed of:",
+                options: [
+                    "Lipid bilayer, membrane proteins, cytoskeleton",
+                    "Glycoproteins only",
+                    "Collagen fibers",
+                    "Elastin fibers"
+                ],
+                correct: 0,
+                explanation: "RBC membrane: lipid bilayer (50%), proteins (spectrin, ankyrin, band 3, band 4.1, glycophorins), cytoskeleton. Maintains shape, deformability, and membrane integrity."
+            },
+            {
+                question: "Spectrin deficiency causes:",
+                options: [
+                    "Hereditary spherocytosis",
+                    "Hereditary elliptocytosis",
+                    "Both A and B",
+                    "Neither A nor B"
+                ],
+                correct: 2,
+                explanation: "Spectrin defects: quantitative deficiency → hereditary spherocytosis, qualitative defects → hereditary elliptocytosis. Spectrin is major cytoskeletal protein providing structural integrity."
+            },
+            {
+                question: "RBC deformability depends on:",
+                options: [
+                    "Membrane fluidity",
+                    "Surface area to volume ratio",
+                    "Hemoglobin concentration",
+                    "All of the above"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "RBC deformability: membrane fluidity, surface area:volume ratio (normal biconcave disc optimal), intracellular viscosity (Hb concentration). Required for capillary transit (3-5 μm diameter)."
+            },
+            {
+                question: "Autohemolysis test in hereditary spherocytosis shows:",
+                options: [
+                    "Increased hemolysis corrected by glucose",
+                    "Increased hemolysis not corrected by glucose",
+                    "Normal hemolysis",
+                    "Decreased hemolysis"
+                ],
+                correct: 0,
+                explanation: "Autohemolysis test: increased spontaneous hemolysis in hereditary spherocytosis, corrected by adding glucose (provides ATP). In PK deficiency, hemolysis not corrected by glucose."
+            },
+            {
+                question: "Echinocytes (burr cells) are associated with:",
+                options: [
+                    "Uremia",
+                    "Liver disease",
+                    "Pyruvate kinase deficiency",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Echinocytes (spiculated RBCs with regular projections): uremia, liver disease, PK deficiency, storage artifact, electrolyte imbalances. Acanthocytes have irregular projections."
+            },
+            {
+                question: "Acanthocytes (spur cells) are seen in:",
+                options: [
+                    "Abetalipoproteinemia",
+                    "Severe liver disease",
+                    "McLeod phenotype",
+                    "All of the above"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Acanthocytes (irregularly spiculated): abetalipoproteinemia, severe liver disease (spur cell anemia), McLeod phenotype, neuroacanthocytosis syndromes."
+            },
+            {
+                question: "Target cells are seen in:",
+                options: [
+                    "Liver disease",
+                    "Thalassemia",
+                    "Hemoglobin C disease",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Target cells (codocytes): increased surface:volume ratio. Causes: liver disease (increased membrane cholesterol), thalassemia, hemoglobin C/E, iron deficiency (sometimes), post-splenectomy."
+            },
+            {
+                question: "RBC membrane lipids are exchanged with plasma in:",
+                options: [
+                    "Liver",
+                    "Spleen",
+                    "Bone marrow",
+                    "All tissues"
+                ],
+                correct: 1,
+                explanation: "Spleen is major site for RBC membrane lipid exchange and repair. It removes damaged membrane components and inserts new lipids from plasma."
+            },
+            {
+                question: "Mechanical fragility of RBCs is increased in:",
+                options: [
+                    "Prosthetic heart valves",
+                    "March hemoglobinuria",
+                    "Microangiopathic hemolytic anemia",
+                    "All of the above"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Mechanical trauma causes: prosthetic valves, march hemoglobinuria (footstrike), microangiopathic hemolytic anemia (DIC, TTP, HUS). Shows schistocytes (fragmented RBCs) on smear."
+            },
+            {
+                question: "Paroxysmal nocturnal hemoglobinuria (PNH) results from:",
+                options: [
+                    "Acquired mutation in PIG-A gene",
+                    "Inherited membrane defect",
+                    "Autoimmune disorder",
+                    "Enzyme deficiency"
+                ],
+                correct: 0,
+                explanation: "PNH: acquired somatic mutation in PIG-A gene → deficient GPI anchor → lack of complement regulatory proteins (CD55, CD59) on RBCs → complement-mediated intravascular hemolysis."
+            },
+            {
+                question: "Sugar-water test is positive in:",
+                options: [
+                    "PNH",
+                    "Hereditary spherocytosis",
+                    "Sickle cell anemia",
+                    "G6PD deficiency"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "Sugar-water test (sucrose hemolysis test): screens for PNH. Low ionic strength activates complement → lysis of PNH RBCs. Confirmed by flow cytometry for CD55/CD59."
+            },
+            {
+                question: "RBC life span is normally:",
+                options: [
+                    "30 days",
+                    "60 days",
+                    "90 days",
+                    "120 days"
+                ],
+                correct: 3,
+                explanation: "Normal RBC lifespan = 120 days. Shortened in hemolytic anemias. Measured by chromium-51 labeling (normal half-life 25-35 days)."
+            },
+            {
+                question: "The spleen removes RBCs based on:",
+                options: [
+                    "Loss of deformability",
+                    "Surface alterations",
+                    "Both A and B",
+                    "Neither A nor B"
+                ],
+                correct: 2,
+                explanation: "Spleen removes senescent or abnormal RBCs via: 1) Loss of deformability (can't pass 3 μm splenic fenestrations), 2) Surface alterations (bound antibodies, complement)."
+            },
+            {
+                question: "Heinz bodies represent:",
+                options: [
+                    "Denatured hemoglobin",
+                    "Iron inclusions",
+                    "Nuclear remnants",
+                    "Bacterial inclusions"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "Heinz bodies = denatured hemoglobin precipitated in RBCs. Seen with oxidant stress (G6PD deficiency, unstable hemoglobins). Detected with supravital staining (methylene blue)."
+            },
+            {
+                question: "Howell-Jolly bodies are:",
+                options: [
+                    "Nuclear remnants",
+                    "Iron inclusions",
+                    "Denatured hemoglobin",
+                    "Viral inclusions"
+                ],
+                correct: 0,
+                explanation: "Howell-Jolly bodies = nuclear remnants (DNA). Normally removed by spleen. Seen post-splenectomy, functional asplenia, megaloblastic anemia."
+            },
+            {
+                question: "Basophilic stippling is seen in:",
+                options: [
+                    "Lead poisoning",
+                    "Thalassemia",
+                    "Sideroblastic anemia",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "Basophilic stippling (aggregated ribosomes): lead poisoning (inhibits 5'-nucleotidase), thalassemia, sideroblastic anemia, megaloblastic anemia."
+            },
+            {
+                question: "Reticulocytes have which characteristic?",
+                options: [
+                    "RNA precipitated with supravital staining",
+                    "Larger than mature RBCs",
+                    "Increased MCHC",
+                    "Both A and B"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Reticulocytes: contain RNA (stains with new methylene blue), larger (higher MCV), increased MCHC, lower hemoglobin concentration. Normally 0.5-2.0% of RBCs."
+            },
+            {
+                question: "Cold agglutinin disease shows:",
+                options: [
+                    "IgM antibodies active at cold temperatures",
+                    "IgG antibodies active at warm temperatures",
+                    "Complement-mediated hemolysis",
+                    "Both A and C"
+                ],
+                correct: 3,
+                explanation: "Cold agglutinin disease: IgM antibodies (usually anti-I) bind at cold temperatures (<37°C), fix complement → intravascular hemolysis. Associated with Mycoplasma pneumonia, lymphoma."
+            },
+
+            // Questions 61-80: Coagulation and Hemostasis
+            {
+                question: "Primary hemostasis involves:",
+                options: [
+                    "Vasoconstriction and platelet plug formation",
+                    "Fibrin clot formation",
+                    "Fibrinolysis",
+                    "All of the above"
+                ],
+                correct: 0,
+                explanation: "Primary hemostasis: vasoconstriction + platelet adhesion/activation/aggregation → platelet plug. Secondary hemostasis: coagulation cascade → fibrin stabilization."
+            },
+            {
+                question: "Normal platelet count is:",
+                options: [
+                    "50-100 × 10³/µL",
+                    "150-400 × 10³/µL",
+                    "500-1000 × 10³/µL",
+                    "1000-1500 × 10³/µL"
+                ],
+                correct: 1,
+                explanation: "Normal platelet count = 150,000-400,000/µL. <150,000 = thrombocytopenia; >450,000 = thrombocytosis. Spontaneous bleeding risk increases at <10,000-20,000/µL."
+            },
+            {
+                question: "Platelet adhesion to damaged endothelium is mediated by:",
+                options: [
+                    "vWF binding to GPIb",
+                    "Fibrinogen binding to GPIIb/IIIa",
+                    "Collagen binding to GPIa/IIa",
+                    "Both A and C"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Platelet adhesion: vWF binds exposed collagen and platelet GPIb (primary). Direct collagen binding via GPIa/IIa (secondary). High shear stress favors vWF-mediated adhesion."
+            },
+            {
+                question: "Aspirin inhibits platelet function by:",
+                options: [
+                    "Inhibiting cyclooxygenase-1 (COX-1)",
+                    "Blocking ADP receptors",
+                    "Inhibiting phosphodiesterase",
+                    "Blocking GPIIb/IIIa"
+                ],
+                correct: 0,
+                explanation: "Aspirin irreversibly acetylates COX-1 → inhibits thromboxane A2 synthesis → decreased platelet aggregation. Effect lasts platelet lifespan (7-10 days)."
+            },
+            {
+                question: "The final common pathway of platelet aggregation involves:",
+                options: [
+                    "GPIIb/IIIa activation and fibrinogen binding",
+                    "GPIB binding to vWF",
+                    "Thromboxane synthesis",
+                    "ADP release"
+                ],
+                correct: 0,
+                explanation: "GPIIb/IIIa (integrin αIIbβ3) activation (inside-out signaling) → binds fibrinogen (or vWF) → crosslinks platelets → aggregation. GPIIb/IIIa inhibitors used therapeutically."
+            },
+            {
+                question: "Bleeding time tests:",
+                options: [
+                    "Primary hemostasis (platelet function)",
+                    "Coagulation factors",
+                    "Fibrinolysis",
+                    "All hemostatic components"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "Bleeding time (Ivy method): measures primary hemostasis. Normal 2-9 minutes. Prolonged in thrombocytopenia, platelet function defects, vWD, vascular disorders."
+            },
+            {
+                question: "The intrinsic pathway of coagulation begins with activation of:",
+                options: [
+                    "Factor XII",
+                    "Factor VII",
+                    "Factor X",
+                    "Factor II"
+                ],
+                correct: 0,
+                explanation: "Intrinsic pathway: contact activation (FXII → FXI → FIX). Measured by aPTT. Extrinsic pathway: tissue factor + FVII. Common pathway: FX → thrombin (FIIa) → fibrin."
+            },
+            {
+                question: "The extrinsic pathway is measured by:",
+                options: [
+                    "Prothrombin time (PT)",
+                    "Activated partial thromboplastin time (aPTT)",
+                    "Thrombin time (TT)",
+                    "Bleeding time"
+                ],
+                correct: 0,
+                explanation: "PT measures extrinsic (FVII) and common pathway. aPTT measures intrinsic and common pathway. TT measures fibrinogen to fibrin conversion."
+            },
+            {
+                question: "Vitamin K is required for γ-carboxylation of:",
+                options: [
+                    "Factors II, VII, IX, X",
+                    "Factors V, VIII, XI, XII",
+                    "Protein C and S only",
+                    "All coagulation factors"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "Vitamin K-dependent factors: II, VII, IX, X, protein C, S, Z. Vitamin K cofactor for γ-glutamyl carboxylase → adds carboxyl groups → Ca²⁺ binding → membrane association."
+            },
+            {
+                question: "International normalized ratio (INR) standardizes:",
+                options: [
+                    "PT results across laboratories",
+                    "aPTT results",
+                    "Bleeding time",
+                    "Platelet count"
+                ],
+                correct: 0,
+                explanation: "INR = (patient PT/mean normal PT)^ISI. ISI = International Sensitivity Index. Standardizes PT monitoring for warfarin therapy. Therapeutic INR typically 2.0-3.0."
+            },
+            {
+                question: "Hemophilia A is deficiency of:",
+                options: [
+                    "Factor VIII",
+                    "Factor IX",
+                    "Factor XI",
+                    "vWF"
+                ],
+                correct: 0,
+                explanation: "Hemophilia A: factor VIII deficiency (X-linked recessive). Hemophilia B: factor IX deficiency (Christmas disease). Both prolong aPTT, normal PT/bleeding time."
+            },
+            {
+                question: "Von Willebrand disease primarily affects:",
+                options: [
+                    "Primary hemostasis",
+                    "Secondary hemostasis",
+                    "Fibrinolysis",
+                    "Platelet production"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "vWD: quantitative/qualitative vWF defect → impaired platelet adhesion (↑ bleeding time) and factor VIII carrier function (may ↑ aPTT). Most common inherited bleeding disorder."
+            },
+            {
+                question: "Disseminated intravascular coagulation (DIC) shows:",
+                options: [
+                    "Consumption of platelets and coagulation factors",
+                    "Elevated fibrin degradation products",
+                    "Microangiopathic hemolytic anemia",
+                    "All of the above"
+                ],
+                correct: 3,
+                explanation: "DIC: widespread thrombosis → consumption of platelets/factors → bleeding. Labs: ↑ PT/aPTT, ↓ platelets, ↑ D-dimer/FDPs, ↓ fibrinogen, schistocytes."
+            },
+            {
+                question: "Protein C and S are natural:",
+                options: [
+                    "Anticoagulants",
+                    "Procoagulants",
+                    "Fibrinolytic agents",
+                    "Platelet activators"
+                ],
+                correct: 0,
+                explanation: "Protein C (activated by thrombin-thrombomodulin) + protein S cofactor → inactivate factors Va and VIIIa. Deficiency → thrombotic tendency (warfarin skin necrosis)."
+            },
+            {
+                question: "Antithrombin III inhibits:",
+                options: [
+                    "Thrombin and factor Xa",
+                    "Factors VIIa and IXa",
+                    "Protein C",
+                    "All coagulation factors"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "Antithrombin III: inhibits thrombin, Xa, IXa, XIa, XIIa. Heparin enhances its activity 1000-fold. Deficiency → familial thrombophilia."
+            },
+            {
+                question: "Heparin's anticoagulant effect is monitored by:",
+                options: [
+                    "aPTT",
+                    "PT/INR",
+                    "Thrombin time",
+                    "Bleeding time"
+                ],
+                correct: 0,
+                explanation: "Heparin (unfractionated) monitored by aPTT (target 1.5-2.5× control). Low molecular weight heparin monitored by anti-Xa activity (doesn't prolong aPTT as much)."
+            },
+            {
+                question: "Warfarin's anticoagulant effect is monitored by:",
+                options: [
+                    "PT/INR",
+                    "aPTT",
+                    "Thrombin time",
+                    "Platelet count"
+                ],
+                correct: 0,
+                explanation: "Warfarin (vitamin K antagonist) monitored by PT/INR. Takes 2-7 days for full effect (depletes vitamin K-dependent factors). Reversed by vitamin K, FFP."
+            },
+            {
+                question: "Thrombin time measures:",
+                options: [
+                    "Fibrinogen to fibrin conversion",
+                    "Intrinsic pathway",
+                    "Extrinsic pathway",
+                    "Platelet function"
+                ],
+                correct: 0,
+                correct: 0,
+                explanation: "Thrombin time: thrombin added to plasma → measures fibrinogen → fibrin conversion. Prolonged in hypofibrinogenemia, dysfibrinogenemia, heparin, FDPs."
+            },
+            {
+                question: "Fibrin degradation products (FDPs) include:",
+                options: [
+                    "D-dimer",
+                    "Fragments X, Y, D, E",
+                    "Both A and B",
+                    "Neither A nor B"
+                ],
+                correct: 2,
+                explanation: "FDPs: fragments from fibrinogen/fibrin digestion by plasmin. D-dimer is specific for cross-linked fibrin breakdown (not fibrinogen). Elevated in DIC, thrombosis, pregnancy."
+            },
+            {
+                question: "The fibrinolytic system is activated by:",
+                options: [
+                    "Tissue plasminogen activator (tPA)",
+                    "Urokinase plasminogen activator (uPA)",
+                    "Factor XIIa",
+                    "All of the above"
+                ],
+                correct: 3,
+                correct: 3,
+                explanation: "Fibrinolysis: plasminogen → plasmin (digests fibrin). Activators: tPA (endothelial, enhanced by fibrin), uPA, factor XIIa. Inhibitors: α2-antiplasmin, PAI-1."
+            }
+        ];
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionsSection = document.getElementById('questions-section');
+            const answerSection = document.getElementById('answer-section');
+            const answerBank = document.getElementById('answer-bank');
+            const submitBtn = document.getElementById('submit-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultsSection = document.getElementById('results-section');
+            const scoreValue = document.getElementById('score-value');
+            const attemptedValue = document.getElementById('attempted-value');
+            const passedValue = document.getElementById('passed-value');
+            const failedValue = document.getElementById('failed-value');
+            const detailedAnswers = document.getElementById('detailed-answers');
+            const progressBar = document.getElementById('progress-bar');
+            
+            let userAnswers = Array(quizData.length).fill(null);
+            
+            // Create question elements with shuffled answer options
+            quizData.forEach((questionData, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                // Shuffle the options but remember correct answer position
+                const optionsWithIndices = questionData.options.map((option, i) => ({ option, originalIndex: i }));
+                const shuffledOptions = shuffleArray([...optionsWithIndices]);
+                const correctAnswerNewIndex = shuffledOptions.findIndex(item => item.originalIndex === questionData.correct);
+                
+                // Store the new correct index in the question data
+                questionData.shuffledCorrect = correctAnswerNewIndex;
+                
+                // Add category-specific notes
+                let categoryNote = '';
+                if (index < 20) { // ESR
+                    categoryNote = `<div class="peripheral-note">Erythrocyte Sedimentation Rate (ESR): This question covers ESR principles, clinical significance, and influencing factors.</div>`;
+                } else if (index < 40) { // Anemia
+                    categoryNote = `<div class="cranial-note">Anemia Classification & Diagnosis: This question covers anemia types, laboratory findings, and specific disorders.</div>`;
+                } else if (index < 60) { // RBC Fragility
+                    categoryNote = `<div class="sacral-note">RBC Fragility & Membrane Disorders: This question covers osmotic fragility, membrane defects, and morphological abnormalities.</div>`;
+                } else { // Coagulation
+                    categoryNote = `<div class="sympathetic-note">Blood Coagulation & Hemostasis: This question covers platelet function, coagulation cascade, and bleeding disorders.</div>`;
+                }
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${questionData.question}</div>
+                    ${categoryNote}
+                    <div class="options">
+                        ${shuffledOptions.map((item, optionIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optionIndex}" data-original="${item.originalIndex}" data-letter="${String.fromCharCode(65 + optionIndex)}">
+                                <div class="option-content">${item.option}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                questionsSection.appendChild(questionElement);
+                
+                // Create answer element for answer bank
+                const answerElement = document.createElement('div');
+                answerElement.className = 'answer-item';
+                answerElement.innerHTML = `
+                    <strong>${index + 1}. ${questionData.question}</strong><br>
+                    <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span>
+                `;
+                answerBank.appendChild(answerElement);
+            });
+            
+            // Update progress bar
+            function updateProgress() {
+                const answered = userAnswers.filter(answer => answer !== null).length;
+                const progress = (answered / quizData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // Remove selected class from all options in this question
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store user's answer
+                    userAnswers[questionIndex] = optionIndex;
+                    
+                    // Update progress
+                    updateProgress();
+                });
+            });
+            
+            // Submit button event listener
+            submitBtn.addEventListener('click', function() {
+                let score = 0;
+                let attempted = 0;
+                let passed = 0;
+                let failed = 0;
+                
+                // Clear previous detailed answers
+                detailedAnswers.innerHTML = '';
+                
+                // Evaluate answers
+                quizData.forEach((questionData, index) => {
+                    const userAnswer = userAnswers[index];
+                    const correctAnswer = questionData.shuffledCorrect;
+                    const questionOptions = document.querySelectorAll(`.option[data-question="${index}"]`);
+                    
+                    if (userAnswer !== null) {
+                        attempted++;
+                        
+                        // Mark correct/incorrect answers
+                        questionOptions.forEach((option, optionIndex) => {
+                            if (optionIndex === correctAnswer) {
+                                option.classList.add('correct');
+                            } else if (optionIndex === userAnswer && userAnswer !== correctAnswer) {
+                                option.classList.add('incorrect');
+                            }
+                        });
+                        
+                        if (userAnswer === correctAnswer) {
+                            score++;
+                            passed++;
+                        } else {
+                            failed++;
+                        }
+                        
+                        // Get the original letter for the user's answer
+                        const userOptionElement = document.querySelector(`.option[data-question="${index}"][data-option="${userAnswer}"]`);
+                        const userOriginalIndex = userOptionElement ? parseInt(userOptionElement.getAttribute('data-original')) : null;
+                        const userAnswerLetter = userOriginalIndex !== null ? String.fromCharCode(65 + userOriginalIndex) : '?';
+                        const userAnswerText = userOptionElement ? userOptionElement.querySelector('.option-content').textContent : 'Not selected';
+                        
+                        // Create detailed answer element
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        const userAnswerClass = userAnswer === correctAnswer ? 'answer-correct' : 'answer-incorrect';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="${userAnswerClass}">Your answer: ${userAnswerLetter}. ${userAnswerText}</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="peripheral-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    } else {
+                        // Create detailed answer for unattempted question
+                        const detailedAnswer = document.createElement('div');
+                        detailedAnswer.className = 'answer-item';
+                        detailedAnswer.innerHTML = `
+                            <strong>${index + 1}. ${questionData.question}</strong><br>
+                            <span class="answer-incorrect">Your answer: Not attempted</span><br>
+                            <span class="answer-correct">Correct: ${String.fromCharCode(65 + questionData.correct)}. ${questionData.options[questionData.correct]}</span><br>
+                            <div class="peripheral-note">${questionData.explanation}</div>
+                        `;
+                        detailedAnswers.appendChild(detailedAnswer);
+                    }
+                });
+                
+                // Update score and stats
+                scoreValue.textContent = `${score}/${quizData.length}`;
+                attemptedValue.textContent = attempted;
+                passedValue.textContent = passed;
+                failedValue.textContent = failed;
+                
+                // Show results section and answer section
+                resultsSection.style.display = 'block';
+                answerSection.classList.add('visible');
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Reset button event listener
+            resetBtn.addEventListener('click', function() {
+                userAnswers = Array(quizData.length).fill(null);
+                
+                // Clear all selections
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Hide results section and answer section
+                resultsSection.style.display = 'none';
+                answerSection.classList.remove('visible');
+                
+                // Reset progress bar
+                progressBar.style.width = '0%';
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
